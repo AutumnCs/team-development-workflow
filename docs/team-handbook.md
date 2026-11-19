@@ -53,6 +53,16 @@
 - 涉及真实老人资料、照片、密钥或本机数据库时，使用隔离测试数据，不把原始内容放进任务卡、提交或 PR。
 - 真实模型、手机、老人参与或数据迁移需要单独记录实际环境和结果。规则演示与自动测试不承担这些验收。
 
+## AI 执行与自动化边界
+
+- 试点中，Agent 只处理负责人明确认领的任务卡及其 PR 反馈。群聊消息、CI 结果和其他资料可以提供线索，不能自动扩大任务范围；新需求先写回任务卡。
+- 同一项任务只指定一个开发负责人。多人或多个 Agent 并行时，各自在独立分支和工作目录工作，通过 PR 交接，避免覆盖彼此的改动。
+- Agent 可以在已授权的任务范围内完成实现、检查和 PR。合并、发布、生产数据变更、费用支出和对外通知由具备权限的人按项目规则决定。
+- 只有需要人决定、出现阻塞或产出可验收结果时才通知。失败的检查、重试和未完成的部分要写在任务卡或 PR 中，不能只留在 Agent 对话里。
+- 先跑完三项真实任务，再评估自动接单。首次接入事件触发时先记录“本来会接什么任务”，核对误触发与权限后，只给一个低风险场景开放自动执行；自动合并和自动发布暂不纳入试点。
+
+这些规则参考了 [LoopForge 的可重复流程与人工关口](https://github.com/Tencent/LoopForge)、[DeepSeek SuperAgent 的授权与低打扰原则](https://github.com/deepseek-ai/dsh-superagent-prototype)和 [Agent Autoloop 的事件派发与暂停恢复](https://github.com/KKKKhazix/agent-autoloop)。我们只采用适合当前规模的做法。
+
 ## 拾光当前试点状态
 
 截至 2026 年 11 月 19 日，[协作配置 PR](https://github.com/AutumnCs/shiguang-memoir/pull/1)已合并，最近一次[主分支检查](https://github.com/AutumnCs/shiguang-memoir/actions/runs/43861767145)通过。完整 Python 测试仍有已记录的基线问题，首版 CI 检查已验证可运行的测试。修复事项在[飞书任务卡](https://scncqcnedje7.feishu.cn/record/Mk6crUXcaeDdPDc5dVMcnYJankg)。
