@@ -19,6 +19,7 @@
 每个项目仓库维护自己的 `README.md` 或 `docs/development.md`，写明启动和检查命令、主要模块、运行环境与发布方式。工具专用入口可以引用这些文件。团队成员不必使用同一个 AI 工具。
 
 - [`docs/working-agreement.md`](docs/working-agreement.md) 说明任务交接、评审和异常处理。
+- [`docs/team-handbook.md`](docs/team-handbook.md) 是给团队成员同步和执行的完整说明书。
 - [`docs/task-card.md`](docs/task-card.md) 说明飞书任务表字段及可开发条件。
 - [`docs/pilot-evaluation.md`](docs/pilot-evaluation.md) 说明两周试点怎样衡量效果。
 - [`templates/AGENTS.md`](templates/AGENTS.md) 是项目仓库的 Agent 入口示例。
