@@ -65,6 +65,14 @@
 - 只有需要人决定、出现阻塞或产出可验收结果时才通知。失败的检查、重试和未完成的部分要写在任务卡或 PR 中，不能只留在 Agent 对话里。
 - 先跑完三项真实任务，再评估自动接单。首次接入事件触发时先记录“本来会接什么任务”，核对误触发与权限后，只给一个低风险场景开放自动执行；自动合并和自动发布暂不纳入试点。
 
+## 不同 Agent 之间如何协作
+
+每个 Agent 看到的任务输入相同，都是任务卡、任务编号、验收标准、项目仓库和项目共同文档。不同工具只负责读取各自的入口文件，Codex 使用 `AGENTS.md`，Claude Code 使用 `CLAUDE.md`，其他工具使用 `CONTRIBUTING.md` 或开发说明。
+
+交付输出也保持相同，必须留下带任务编号的分支、PR、检查结果、未解决问题和风险记录。换人或换 Agent 时，接手者从任务卡和 PR 恢复工作，不需要复现原来的聊天上下文。
+
+一项任务通常采用串行方式。一个 Agent 实现并提交 PR，另一个 Agent 或成员在 PR 中评审，开发负责人按评论继续修改。需要并行时先拆成边界清楚的子任务，每个子任务使用独立分支，指定一名集成人负责合并和处理冲突。任何 Agent 都不直接推送默认分支。
+
 这些规则参考了 [LoopForge 的可重复流程与人工关口](https://github.com/Tencent/LoopForge)、[DeepSeek SuperAgent 的授权与低打扰原则](https://github.com/deepseek-ai/dsh-superagent-prototype)和 [Agent Autoloop 的事件派发与暂停恢复](https://github.com/KKKKhazix/agent-autoloop)。我们只采用适合当前规模的做法。
 
 ## 拾光当前试点状态
