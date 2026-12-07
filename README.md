@@ -1,37 +1,17 @@
-# 团队协同开发工作流
+# 团队研发协作工作流
 
-适用于小型开发团队。飞书多维表格记录任务状态，项目仓库的 Pull Request 记录代码变更与验证证据。开发者可使用任何编码工具。
+一套供小型开发团队跨项目使用的交付流程。每个项目指定任务记录的位置、代码仓库和自己的验证方式。成员可以手工开发，也可以使用各自熟悉的 Agent。
 
-初版任务表已创建在飞书，包含「任务」表和「按状态看板」视图。[打开团队研发协同试点](https://scncqcnedje7.feishu.cn/base/JHTnbYAEdaOsZAs7AZDcfvXTnQc)
+## 接入一个项目
 
-## 开始使用前
+1. 参考[项目开发说明模板](templates/CONTRIBUTING.md)，在项目仓库补齐任务入口、检查命令、评审与验收负责人。
+2. 将[任务卡模板](docs/task-card.md)放进团队使用的任务系统，将 [PR 模板](templates/PULL_REQUEST_TEMPLATE.md)放进代码平台。使用 GitHub 时，PR 模板可放在项目的 `.github/PULL_REQUEST_TEMPLATE.md`。
+3. 带一项真实的小任务走完[团队说明书](docs/team-handbook.md)里的流程。想使用 Agent 的成员可以加载 [team-dev Skill](skills/team-dev/SKILL.md)，或直接让工具读取该文件。
 
-1. 仓库管理员邀请参与者进入项目 GitHub 仓库，并给他们飞书任务表和团队说明书的访问权限。
-2. 每位成员实际打开仓库、创建分支、打开任务表，并运行一次项目检查命令。
-3. 需求负责人为每项任务分配稳定的任务编号，例如 `SG-001`。编号贯穿任务卡、分支和 PR。
-4. 开发者复制 PR 模板，评审者和验收负责人在同一条交付链路中留下结论。
+## 协作约定
 
-## 一项任务如何完成
+- [工作约定](docs/working-agreement.md)说明每个状态由谁更新，以及合并和交接条件。
+- [项目 Agent 入口模板](templates/AGENTS.md)可以放在项目库中，将工具引导到项目共同的开发说明。
+- [试点评估](docs/pilot-evaluation.md)用于检查交接成本和流程能否复用到其他项目。
 
-1. 需求负责人在飞书任务表填写任务编号、目标、范围、验收标准、项目仓库和负责人。达到可开发条件后再开始编码。
-2. 开发者从项目默认分支创建短期分支，阅读项目自己的启动、架构和测试说明，完成改动并运行相关检查。
-3. 开发者在项目仓库提交 PR，附上飞书任务链接、验证结果和必要的截图或日志，回填 PR 链接。
-4. 一位熟悉相关代码的同事评审。CI 检查通过且评审意见处理完毕后合并。
-5. 负责人按验收标准核验已发布的功能，在飞书记录环境、版本或部署链接，更新任务状态。
-
-状态建议为「待澄清、可开发、开发中、待评审、待验收、完成、暂停」。状态只在飞书任务表维护。PR 的打开、合并与 CI 结果用于佐证，不要求开发者同步维护另一套看板。
-
-## 仓库里的共同约定
-
-每个项目仓库维护自己的 `README.md` 或 `docs/development.md`，写明启动和检查命令、主要模块、运行环境与发布方式。工具专用入口可以引用这些文件。团队成员不必使用同一个 AI 工具。
-
-- [`docs/working-agreement.md`](docs/working-agreement.md) 说明任务交接、评审和异常处理。
-- [`docs/team-handbook.md`](docs/team-handbook.md) 是给团队成员同步和执行的完整说明书。
-- [`docs/task-card.md`](docs/task-card.md) 说明飞书任务表字段及可开发条件。
-- [`docs/pilot-evaluation.md`](docs/pilot-evaluation.md) 说明两周试点怎样衡量效果。
-- [`templates/AGENTS.md`](templates/AGENTS.md) 是项目仓库的 Agent 入口示例。
-- [`templates/PULL_REQUEST_TEMPLATE.md`](templates/PULL_REQUEST_TEMPLATE.md) 复制到项目仓库的 `.github/PULL_REQUEST_TEMPLATE.md` 后生效。
-
-## 接入第一个项目
-
-选择一个有真实需求和现有自动化测试的仓库。先确认它的构建、测试、发布命令，再把适用的模板放入该仓库。依项目现状设置 PR 必需检查和评审要求。用三项边界清楚的任务试运行，并在两周后按评估表调整。
+每个项目指定一个地方维护任务状态，例如现有看板或仓库 Issue。代码改动、评审和检查结果保存在 PR 或合并请求中，下文统称 PR。
